@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>傳說對決模擬器｜圖鑑・測驗・排位 BP</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg-orb bg-orb--1" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb--2" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="site-header__inner">
+      <div class="brand">
+        <div class="brand__emblem" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="32" height="32" fill="none">
+            <path d="M18 2L31 9.5V26.5L18 34L5 26.5V9.5L18 2Z" stroke="url(#goldGrad)" stroke-width="2" fill="rgba(212,175,55,0.12)"/>
+            <path d="M18 7L24 22H20.2L18 16L15.8 22H12L18 7Z" fill="url(#goldGrad)"/>
+            <path d="M13 24.5H23L20.5 28H15.5L13 24.5Z" fill="url(#goldGrad)"/>
+            <defs>
+              <linearGradient id="goldGrad" x1="5" y1="2" x2="31" y2="34" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#f8e3a1"/>
+                <stop offset="0.5" stop-color="#d4af37"/>
+                <stop offset="1" stop-color="#9e761e"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand__title">傳說對決模擬器</h1>
+          <div class="brand__meta">
+            <span class="badge-pill" id="heroCountBadge">載入中...</span>
+            <span class="badge-pill badge-pill--subtle" id="audioStatusBadge">離線可用</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="主導覽">
+        <button class="nav-tab is-active" data-tab="compendium" type="button">
+          <span class="nav-tab__icon" aria-hidden="true">◈</span>
+          <span>英雄圖鑑</span>
+        </button>
+        <button class="nav-tab" data-tab="quiz" type="button">
+          <span class="nav-tab__icon" aria-hidden="true">◎</span>
+          <span>看圖猜英雄</span>
+        </button>
+        <button class="nav-tab" data-tab="bp" type="button">
+          <span class="nav-tab__icon" aria-hidden="true">⚔</span>
+          <span>排位 BP 模擬</span>
+        </button>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="sfxToggleBtn" type="button" title="切換音效" aria-label="切換音效">
+          <span id="sfxToggleIcon" aria-hidden="true">🔊</span>
+          <span class="icon-btn__label" id="sfxToggleLabel">音效開</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-container">
+    <!-- Tab 1: Compendium -->
+    <section class="tab-panel is-active" id="tab-compendium" aria-label="英雄圖鑑">
+      <div class="panel-header">
+        <div>
+          <h2 class="section-title">全英雄圖鑑</h2>
+          <p class="section-desc">收錄台灣官網英雄立繪、定位、四維評分與完整技能介紹，點擊卡片查看詳情。</p>
+        </div>
+        <button class="btn btn--gold" id="randomHeroBtn" type="button">🎲 隨機英雄</button>
+      </div>
+
+      <div class="toolbar-card">
+        <div class="search-box">
+          <span class="search-box__icon" aria-hidden="true">⌕</span>
+          <input
+            type="search"
+            id="heroSearchInput"
+            placeholder="搜尋英雄名稱、職業或技能..."
+            autocomplete="off"
+          >
+        </div>
+        <div class="sort-box">
+          <label for="heroSortSelect">排序</label>
+          <select id="heroSortSelect">
+            <option value="id">官網編號</option>
+            <option value="attack">攻擊傷害（高→低）</option>
+            <option value="survival">生存能力（高→低）</option>
+            <option value="skill">技能效果（高→低）</option>
+            <option value="difficulty">上手難度（高→低）</option>
+            <option value="name">英雄名稱</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="role-filters" id="compendiumRoleFilters" role="group" aria-label="職業篩選"></div>
+      <div class="result-summary" id="compendiumResultSummary"></div>
+      <div class="hero-grid" id="heroGrid"></div>
+    </section>
+
+    <!-- Tab 2: Quiz -->
+    <section class="tab-panel" id="tab-quiz" aria-label="看圖猜英雄">
+      <div class="panel-header">
+        <div>
+          <h2 class="section-title">看圖猜英雄測驗</h2>
+          <p class="section-desc">挑戰原畫、局部放大與剪影三種難度，支援提示、連勝紀錄與錯題回顧。</p>
+        </div>
+      </div>
+      <div id="quizRoot"></div>
+    </section>
+
+    <!-- Tab 3: BP Simulator -->
+    <section class="tab-panel" id="tab-bp" aria-label="排位 BP 模擬">
+      <div class="panel-header">
+        <div>
+          <h2 class="section-title">排位賽 BP 選角模擬</h2>
+          <p class="section-desc">支援 6 Ban 排位賽與 10 Ban 職業賽（GCS），可對戰 AI 或雙邊手動排練，即時分析陣容定位與屬性對比。</p>
+        </div>
+      </div>
+      <div id="bpRoot"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>英雄資料與圖片擷取自《Garena 傳說對決》台灣官網（僅供學習與個人模擬器使用）｜純靜態離線版</p>
+  </footer>
+
+  <!-- Hero Detail Modal -->
+  <div class="modal-backdrop" id="heroModalBackdrop" hidden>
+    <div class="hero-modal" role="dialog" aria-modal="true" aria-labelledby="heroModalTitle">
+      <button class="modal-close" id="heroModalClose" type="button" aria-label="關閉">✕</button>
+      <div class="modal-nav-arrows">
+        <button class="modal-nav-btn" id="heroModalPrev" type="button" title="上一位英雄">‹ 上一位</button>
+        <button class="modal-nav-btn" id="heroModalNext" type="button" title="下一位英雄">下一位 ›</button>
+      </div>
+      <div id="heroModalContent"></div>
+    </div>
+  </div>
+
+  <!-- Classic scripts for file:// compatibility (no ES modules, no fetch) -->
+  <script src="data/heroes.js"></script>
+  <script src="js/sfx.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/compendium.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/bp.js"></script>
+</body>
+</html>
